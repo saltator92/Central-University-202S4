@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>202S4 — Speaking Assessment Interview Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cu-orange:#E8521A;--cu-black:#1A1A1A;--cu-white:#ffffff;--cu-light:#F5F5F3}
+body{font-family:'IBM Plex Sans',sans-serif;background:#F5F5F3;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:0}
+.wrap{background:var(--cu-white);width:100%;max-width:600px;min-height:100vh;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,0.08)}
+.cu-header{background:var(--cu-orange);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.cu-header-left{display:flex;align-items:center;gap:12px}
+.cu-logo svg{width:28px;height:28px}
+.cu-label{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.85)}
+.cu-label span{opacity:1;color:#fff}
+.cu-progress-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.85)}
+.card-area{flex:1;padding:28px 24px 20px;display:flex;flex-direction:column;gap:20px}
+.card-stack{position:relative;width:100%;max-width:520px;margin:0 auto}
+.shadow-card{position:absolute;border-radius:0;background:var(--cu-light);border:1.5px solid #ddd}
+.s2{width:92%;left:4%;top:10px;height:100%;z-index:0}
+.s1{width:96%;left:2%;top:5px;height:100%;z-index:1}
+.main-card{position:relative;z-index:2;background:var(--cu-white);border:2px solid var(--cu-black);padding:28px 24px;min-height:200px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer;transition:transform 0.12s ease}
+.main-card:hover{transform:translateY(-3px)}
+.main-card.flipping{animation:cuflip 0.32s ease forwards}
+@keyframes cuflip{
+  0%{transform:rotateY(0) scale(1);opacity:1}
+  45%{transform:rotateY(90deg) scale(0.96);opacity:0.2}
+  100%{transform:rotateY(0) scale(1);opacity:1}
+}
+.card-question-text{font-size:20px;font-weight:600;color:var(--cu-black);line-height:1.45;flex:1}
+.card-tap{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-top:20px;align-self:flex-end}
+.intro-card-inner{display:flex;flex-direction:column;width:100%}
+.intro-heading{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cu-orange);margin-bottom:14px}
+.rule-row{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eee}
+.rule-row:last-of-type{border-bottom:none}
+.rule-n{font-size:11px;font-weight:700;color:var(--cu-orange);min-width:18px;margin-top:1px}
+.rule-t{font-size:14px;color:var(--cu-black);line-height:1.5}
+.timer-section{max-width:520px;margin:0 auto;width:100%}
+.timer-ring-row{display:flex;align-items:center;justify-content:center;gap:24px}
+.timer-ring-outer{position:relative;width:80px;height:80px;flex-shrink:0}
+.timer-ring-outer svg{position:absolute;top:0;left:0;transform:rotate(-90deg)}
+.timer-bg-circle{fill:none;stroke:#eee;stroke-width:6}
+.timer-progress{fill:none;stroke:var(--cu-orange);stroke-width:6;stroke-linecap:butt;transition:stroke-dashoffset 0.5s linear}
+.timer-display{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:17px;font-weight:700;color:var(--cu-black);letter-spacing:0.02em;white-space:nowrap}
+.timer-display.warning{color:var(--cu-orange)}
+.timer-pulse{animation:tpulse 0.55s ease infinite alternate}
+@keyframes tpulse{from{opacity:1}to{opacity:0.4}}
+.timer-controls{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.timer-status{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#bbb}
+.dot-row{display:flex;gap:6px;justify-content:center;align-items:center}
+.dot{width:8px;height:8px;background:#ddd;transition:background 0.2s}
+.dot.done{background:var(--cu-black)}
+.dot.current{background:var(--cu-orange)}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding-bottom:8px}
+.cu-btn{background:transparent;border:1.5px solid var(--cu-black);padding:9px 22px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cu-black);cursor:pointer;transition:background 0.12s,color 0.12s;font-family:'IBM Plex Sans',sans-serif}
+.cu-btn:hover{background:var(--cu-black);color:var(--cu-white)}
+.cu-btn:active{transform:scale(0.97)}
+.cu-btn.primary{background:var(--cu-orange);border-color:var(--cu-orange);color:var(--cu-white)}
+.cu-btn.primary:hover{opacity:0.88}
+.done-inner{text-align:center;padding:2rem 1rem;width:100%}
+.done-inner p{font-size:20px;font-weight:700;color:var(--cu-black);margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cu-header">
+    <div class="cu-header-left" onclick="goToIntro()" style="cursor:pointer">
+      <div class="cu-logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="8" width="14" height="14" stroke="white" stroke-width="1.5" fill="none"/>
+          <rect x="8" y="4" width="14" height="14" stroke="white" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+          <line x1="3" y1="8" x2="8" y2="4" stroke="white" stroke-width="1.5"/>
+          <line x1="17" y1="8" x2="22" y2="4" stroke="white" stroke-width="1.5"/>
+          <line x1="17" y1="22" x2="22" y2="18" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="cu-label">202S4 &nbsp;|&nbsp; <span>Speaking Assessment Mock</span></div>
+    </div>
+    <div class="cu-progress-label" id="progress-label"></div>
+  </div>
+
+  <div class="card-area">
+    <div class="card-stack" id="card-stack">
+      <div class="shadow-card s2"></div>
+      <div class="shadow-card s1"></div>
+      <div class="main-card" id="main-card">
+        <div class="intro-card-inner">
+          <div class="intro-heading">How to play</div>
+          <div class="rule-row"><span class="rule-n">1</span><span class="rule-t">Work in groups of 3–4 students.</span></div>
+          <div class="rule-row"><span class="rule-n">2</span><span class="rule-t">One student taps the card to get a question.</span></div>
+          <div class="rule-row"><span class="rule-n">3</span><span class="rule-t">That student answers about themselves. Start the timer!</span></div>
+          <div class="rule-row"><span class="rule-n">4</span><span class="rule-t">Others listen and take notes.</span></div>
+          <div class="rule-row"><span class="rule-n">5</span><span class="rule-t">When the timer ends, the next student takes their turn.</span></div>
+          <div class="rule-row"><span class="rule-n">6</span><span class="rule-t">Share feedback after everyone has answered.</span></div>
+        </div>
+        <div style="width:100%;display:flex;justify-content:center;margin-top:24px">
+          <button class="cu-btn primary" onclick="startDeck()">Start</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-section" id="timer-section" style="display:none">
+      <div class="timer-ring-row">
+        <div class="timer-ring-outer">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle class="timer-bg-circle" cx="40" cy="40" r="32"/>
+            <circle class="timer-progress" id="timer-ring" cx="40" cy="40" r="32"
+              stroke-dasharray="201.1" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-display" id="timer-display">1:00</div>
+        </div>
+        <div class="timer-controls">
+          <button class="cu-btn primary" id="timer-btn" onclick="toggleTimer()">Start timer</button>
+          <div class="timer-status" id="timer-status">Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dot-row" id="dot-row"></div>
+
+    <div class="btn-row" id="btn-row" style="display:none">
+      <button class="cu-btn" onclick="goBack()">← Back</button>
+      <button class="cu-btn" onclick="goForward()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS=[
+  "Tell me about yourself.",
+  "Why do you want to work here?",
+  "What motivates you?",
+  "Can you tell me how you heard about this position?",
+  "What attracted you to our company?",
+  "Think about a time you failed. What happened? What did you do? What was the result?",
+  "Give me an example of a time you had a conflict with a team member. How did you handle it?",
+  "What is your greatest weakness?",
+  "What is your greatest strength?"
+];
+const CIRC=201.1;
+let order=[...Array(QUESTIONS.length).keys()];
+let current=-1;
+let timeLeft=60;
+let timerRunning=false;
+let timerInterval=null;
+
+function doShuffle(){
+  // Index 0 ("Tell me about yourself") stays first — shuffle only indices 1–8
+  for(let i=order.length-1;i>1;i--){const j=1+Math.floor(Math.random()*(i));[order[i],order[j]]=[order[j],order[i]];}
+}
+
+function startDeck(){
+  order=[...Array(QUESTIONS.length).keys()];
+  doShuffle();
+  current=1;
+  stopTimer();timeLeft=60;updateRing();
+  document.getElementById('timer-section').style.display='block';
+  document.getElementById('btn-row').style.display='flex';
+  renderQuestion();
+  renderDots();
+}
+
+function renderQuestion(){
+  const isDone=current>QUESTIONS.length;
+  const stack=document.getElementById('card-stack');
+  if(isDone){
+    stopTimer();
+    document.getElementById('timer-section').style.display='none';
+    document.getElementById('btn-row').style.display='none';
+    document.getElementById('progress-label').textContent='';
+    stack.innerHTML=`
+      <div class="main-card" style="cursor:default;min-height:200px;justify-content:center;align-items:center">
+        <div class="done-inner">
+          <p>All done!</p>
+          <button class="cu-btn primary" onclick="resetDeck()">Reset</button>
+        </div>
+      </div>`;
+    renderDots();
+    return;
+  }
+  document.getElementById('progress-label').textContent='Question '+current+' of '+QUESTIONS.length;
+  stack.innerHTML=`
+    <div class="shadow-card s2"></div><div class="shadow-card s1"></div>
+    <div class="main-card" id="main-card" onclick="goForward()">
+      <div><div class="card-question-text">${QUESTIONS[order[current-1]]}</div></div>
+    </div>`;
+  updateShadows();
+  renderDots();
+}
+
+function updateShadows(){
+  const remaining=QUESTIONS.length-current+1;
+  const shadows=document.querySelectorAll('.shadow-card');
+  shadows.forEach((s,i)=>s.style.display=remaining>i?'block':'none');
+}
+
+function goForward(){
+  if(current>QUESTIONS.length)return;
+  const card=document.getElementById('main-card');
+  if(card)card.classList.add('flipping');
+  stopTimer();timeLeft=60;updateRing();
+  const st=document.getElementById('timer-status');
+  if(st)st.textContent='Ready';
+  setTimeout(()=>{current++;renderQuestion();},160);
+}
+
+function goBack(){
+  if(current<=1){goToIntro();return;}
+  stopTimer();timeLeft=60;updateRing();
+  const st=document.getElementById('timer-status');
+  if(st)st.textContent='Ready';
+  current--;
+  renderQuestion();
+}
+
+function goToIntro(){
+  current=-1;
+  stopTimer();timeLeft=60;updateRing();
+  document.getElementById('timer-section').style.display='none';
+  document.getElementById('btn-row').style.display='none';
+  document.getElementById('progress-label').textContent='';
+  document.getElementById('dot-row').innerHTML='';
+  const stack=document.getElementById('card-stack');
+  stack.innerHTML=`
+    <div class="shadow-card s2"></div><div class="shadow-card s1"></div>
+    <div class="main-card" id="main-card">
+      <div class="intro-card-inner">
+        <div class="intro-heading">How to play</div>
+        <div class="rule-row"><span class="rule-n">1</span><span class="rule-t">Work in groups of 3–4 students.</span></div>
+        <div class="rule-row"><span class="rule-n">2</span><span class="rule-t">One student taps the card to get a question.</span></div>
+        <div class="rule-row"><span class="rule-n">3</span><span class="rule-t">That student answers about themselves. Start the timer!</span></div>
+        <div class="rule-row"><span class="rule-n">4</span><span class="rule-t">Others listen and take notes.</span></div>
+        <div class="rule-row"><span class="rule-n">5</span><span class="rule-t">When the timer ends, the next student takes their turn.</span></div>
+        <div class="rule-row"><span class="rule-n">6</span><span class="rule-t">Share feedback after everyone has answered.</span></div>
+      </div>
+      <div style="width:100%;display:flex;justify-content:center;margin-top:24px">
+        <button class="cu-btn primary" onclick="startDeck()">Start</button>
+      </div>
+    </div>`;
+}
+
+function renderDots(){
+  const row=document.getElementById('dot-row');
+  row.innerHTML='';
+  if(current<1)return;
+  QUESTIONS.forEach((_,i)=>{
+    const d=document.createElement('div');
+    const idx=i+1;
+    d.className='dot'+(idx<current?' done':idx===current?' current':'');
+    row.appendChild(d);
+  });
+}
+
+function toggleTimer(){if(timerRunning)stopTimer();else startTimer();}
+
+function startTimer(){
+  if(current<1)return;
+  timerRunning=true;
+  const btn=document.getElementById('timer-btn');
+  if(btn)btn.textContent='Stop';
+  const st=document.getElementById('timer-status');
+  if(st)st.textContent='Running';
+  timerInterval=setInterval(()=>{
+    timeLeft--;updateRing();
+    if(timeLeft<=0){
+      stopTimer();timeLeft=0;updateRing();
+      const st2=document.getElementById('timer-status');
+      if(st2)st2.textContent='Time!';
+    }
+  },1000);
+}
+
+function stopTimer(){
+  timerRunning=false;clearInterval(timerInterval);
+  const btn=document.getElementById('timer-btn');
+  if(btn)btn.textContent='Start timer';
+  const st=document.getElementById('timer-status');
+  if(st&&st.textContent==='Running')st.textContent='Stopped';
+}
+
+function updateRing(){
+  const secs=Math.max(0,timeLeft);
+  const disp=document.getElementById('timer-display');
+  const ring=document.getElementById('timer-ring');
+  if(!disp||!ring)return;
+  disp.textContent='0:'+String(secs).padStart(2,'0');
+  ring.style.strokeDashoffset=CIRC-(CIRC*(secs/60));
+  if(secs<=15){disp.classList.add('warning');if(timerRunning)disp.classList.add('timer-pulse');}
+  else{disp.classList.remove('warning','timer-pulse');}
+}
+
+function resetDeck(){
+  order=[...Array(QUESTIONS.length).keys()];
+  doShuffle();
+  current=-1;
+  stopTimer();timeLeft=60;updateRing();
+  document.getElementById('timer-section').style.display='none';
+  document.getElementById('btn-row').style.display='none';
+  document.getElementById('progress-label').textContent='';
+  document.getElementById('dot-row').innerHTML='';
+  const stack=document.getElementById('card-stack');
+  stack.innerHTML=`
+    <div class="shadow-card s2"></div><div class="shadow-card s1"></div>
+    <div class="main-card" id="main-card">
+      <div class="intro-card-inner">
+        <div class="intro-heading">How to play</div>
+        <div class="rule-row"><span class="rule-n">1</span><span class="rule-t">Work in groups of 3–4 students.</span></div>
+        <div class="rule-row"><span class="rule-n">2</span><span class="rule-t">One student taps the card to get a question.</span></div>
+        <div class="rule-row"><span class="rule-n">3</span><span class="rule-t">That student answers about themselves. Start the timer!</span></div>
+        <div class="rule-row"><span class="rule-n">4</span><span class="rule-t">Others listen and take notes.</span></div>
+        <div class="rule-row"><span class="rule-n">5</span><span class="rule-t">When the timer ends, the next student takes their turn.</span></div>
+        <div class="rule-row"><span class="rule-n">6</span><span class="rule-t">Share feedback after everyone has answered.</span></div>
+      </div>
+      <div style="width:100%;display:flex;justify-content:center;margin-top:24px">
+        <button class="cu-btn primary" onclick="startDeck()">Start</button>
+      </div>
+    </div>`;
+  updateShadows();
+}
+
+updateRing();
+</script>
+</body>
+</html>
